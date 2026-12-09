@@ -28,7 +28,7 @@
 
 ### Standalone MCP
 
-Run Node.js 22 or newer. Save the release asset `workflowx-mcp.cjs` at a stable path and register `node` with its absolute path as the argument in a stdio MCP client. To build from source, run `npm ci --prefix mcp && npm run build --prefix mcp` and use `mcp/dist/workflowx-mcp.cjs`. Clients read the pinned workflows, engineering principles and Note templates through `workflowx_read`. Clear engineering requests default to `xdo` when enabled. The user's explicit mode and scope take precedence. [Releases](https://github.com/TreeX-xx/WorkFlowX/releases)
+Run Node.js 22 or newer. Save the release asset `workflowx-mcp.cjs` at a stable path and register `node` with its absolute path as the argument in a stdio MCP client. To build from source, run `npm ci --prefix mcp && npm run build --prefix mcp` and use `mcp/dist/workflowx-mcp.cjs`. Use `workflowx_read` for the complete engineering rules, development standards, role contracts and Note templates. Find and read original project documents with `workflowx_note_list`, `workflowx_note_read` and `workflowx_note_context`. Preview and authorize repository initialization with `workflowx_note_init`. Use `workflowx_note_write` to create, update, move or delete Notes against the version read in the same connection. The server uses client roots or an explicit `WORKFLOWX_WORKSPACE_ROOT`. Registering the server leaves the project untouched. Clear engineering requests default to `xdo` when enabled. The user's explicit mode and scope take precedence. [Releases](https://github.com/TreeX-xx/WorkFlowX/releases)
 
 WorkflowX is an **engineering workflow** that lives inside your AI coding tool. You still talk to one main agent, but it no longer freestyle-codes inside a long chat:
 

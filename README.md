@@ -28,7 +28,7 @@
 
 ### 独立 MCP
 
-使用 Node.js 22 或以上版本，将发行附件 `workflowx-mcp.cjs` 保存在固定位置，在支持 stdio MCP 的客户端将命令设为 `node`，参数设为该文件的绝对路径。也可以在本仓库运行 `npm ci --prefix mcp && npm run build --prefix mcp`，使用 `mcp/dist/workflowx-mcp.cjs`。客户端通过 `workflowx_read` 读取本版流程、工程原则和 Note 模板。启用后，清晰的工程实施请求默认使用 `xdo`，本次用户明确指定的范围或模式优先。[发行版本](https://github.com/TreeX-xx/WorkFlowX/releases)
+使用 Node.js 22 或以上版本，将发行附件 `workflowx-mcp.cjs` 保存在固定位置，在支持 stdio MCP 的客户端将命令设为 `node`，参数设为该文件的绝对路径。也可以在本仓库运行 `npm ci --prefix mcp && npm run build --prefix mcp`，使用 `mcp/dist/workflowx-mcp.cjs`。客户端通过 `workflowx_read` 读取完整的工程规则、开发标准、角色约束和 Note 模板。通过 `workflowx_note_list`、`workflowx_note_read`、`workflowx_note_context` 查找并阅读项目原文。需要建立 Note 仓库时，`workflowx_note_init` 先预览再按授权初始化。用 `workflowx_note_write` 可以按同一连接读到的内容版本创建、更新、移动或删除 Note。MCP 使用客户端提供的项目根目录，也可以显式配置 `WORKFLOWX_WORKSPACE_ROOT`。仅注册插件不会写入工程规则或创建 Note。启用后，清晰的工程实施请求默认使用 `xdo`，本次用户明确指定的范围或模式优先。[发行版本](https://github.com/TreeX-xx/WorkFlowX/releases)
 
 WorkflowX 是一套放进 AI 编程工具里的**工程化工作流**。你仍然只和一个主代理对话，但它不再“边聊边写”：
 
