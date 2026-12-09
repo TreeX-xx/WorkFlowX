@@ -43,11 +43,12 @@ export function createNoteTools(server) {
       const notes = [], unavailable = []
       for (const uri of selected) {
         const entry = snapshot.entries.find(row => row.uri === uri && row.classification === 'valid')
-        if (!entry?.sourceHash) { unavailable.push(uri); continue }
+        if (!entry?.sourceHash) { unavailable.push({ uri, reason: 'Source is absent or invalid' }); continue }
         notes.push(await editor.readPage(workspaceRoot, uri, { expectedHash: entry.sourceHash, maxChars: Math.min(12000, Math.floor(80000 / selected.size)) }))
       }
       if (snapshot.coverage.snapshotHash !== (await service.readSnapshot(workspaceRoot)).coverage.snapshotHash) throw new Error('Note sources changed. Read the context again.')
-      return { notes, unavailable, coverage: snapshot.coverage, relations: snapshot.relations.filter(edge => selected.has(edge.sourceUri) || selected.has(edge.targetUri)), relationBodiesRead: false }
+      return { notes, unavailable, coverage: snapshot.coverage, relations: snapshot.relations.filter(edge => selected.has(edge.sourceUri) || selected.has(edge.targetUri)), relationBodiesRead: false,
+        continuation: 'For truncated Notes call workflowx_note_read with uri, nextOffset as offset, and the same expectedHash.' }
     },
   })
   const available = new Map()
@@ -68,7 +69,9 @@ export function createNoteTools(server) {
       const entry = available.get(name)
       if (!entry) throw new Error('Unknown or unavailable WorkflowX Note tool.')
       if (Object.keys(args).some(key => !Object.hasOwn(entry.definition.inputSchema.properties, key))) throw new Error('Unexpected Note tool argument.')
-      const { workspacePath, ...input } = entry.parameters.parse(args)
+      const parsed = entry.parameters.safeParse(args)
+      if (!parsed.success) throw new Error(parsed.error.issues.map(issue => (issue.path.join('.') || 'arguments') + ': ' + issue.message).join('\n'))
+      const { workspacePath, ...input } = parsed.data
       const root = await workspace(server, workspacePath, signal)
       // A symlinked identity or state directory cannot grant access to a different checkout.
       for (const rel of ['.agents', '.agents/harness.json', '.agents/notes', '.agents/.local']) {

@@ -63,6 +63,10 @@ test('a client with only MCP initializes, reads, maintains and validates origina
     const uri = created.files[0].uri
     const { notes } = await call(client, 'context', { uris: [uri] })
     assert.ok(notes.some(n => n.uri === module.uri))
+    const missing = module.uri.replace(/.{36}$/, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee')
+    const partial = await call(client, 'context', { uris: [uri, missing] })
+    assert.deepEqual(partial.unavailable, [{ uri: missing, reason: 'Source is absent or invalid' }])
+    assert.match(partial.continuation, /expectedHash/)
     const selected = notes.find(n => n.uri === uri)
     const update = { reason: 'Adopt new retention', operations: [{ type: 'update', uri, expectedHash: selected.expectedHash, relativePath: 'retention-policy.md', sections: { Decision: 'Keep 14 days.' } }] }
     const independent = await connect()
