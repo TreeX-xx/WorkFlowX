@@ -26,6 +26,10 @@
 
 ## What Is It?
 
+### Standalone MCP
+
+Run Node.js 22 or newer. Save the release asset `workflowx-mcp.cjs` at a stable path and register `node` with its absolute path as the argument in a stdio MCP client. To build from source, run `npm ci --prefix mcp && npm run build --prefix mcp` and use `mcp/dist/workflowx-mcp.cjs`. Clients read the pinned workflows, engineering principles and Note templates through `workflowx_read`. Clear engineering requests default to `xdo` when enabled. The user's explicit mode and scope take precedence. [Releases](https://github.com/TreeX-xx/WorkFlowX/releases)
+
 WorkflowX is an **engineering workflow** that lives inside your AI coding tool. You still talk to one main agent, but it no longer freestyle-codes inside a long chat:
 
 - **The Main Agent orchestrates directly**: routing, discovery, plan confirmation, task note writes (`.agents/notes/`), scheduling, document updates, and final verification.

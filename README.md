@@ -26,6 +26,10 @@
 
 ## 这是什么？
 
+### 独立 MCP
+
+使用 Node.js 22 或以上版本，将发行附件 `workflowx-mcp.cjs` 保存在固定位置，在支持 stdio MCP 的客户端将命令设为 `node`，参数设为该文件的绝对路径。也可以在本仓库运行 `npm ci --prefix mcp && npm run build --prefix mcp`，使用 `mcp/dist/workflowx-mcp.cjs`。客户端通过 `workflowx_read` 读取本版流程、工程原则和 Note 模板。启用后，清晰的工程实施请求默认使用 `xdo`，本次用户明确指定的范围或模式优先。[发行版本](https://github.com/TreeX-xx/WorkFlowX/releases)
+
 WorkflowX 是一套放进 AI 编程工具里的**工程化工作流**。你仍然只和一个主代理对话，但它不再“边聊边写”：
 
 - **Main Agent 直接编排**：负责路由、需求发现、方案确认、task note 写入（`.agents/notes/`）、调度、文档更新和最终验证。

@@ -1,0 +1,30 @@
+name: Release WorkflowX MCP
+on:
+  push:
+    tags: ['mcp-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Match the tag to the package
+        run: |
+          version=$(node --print 'require("./mcp/package.json").version')
+          test "$GITHUB_REF_NAME" = "mcp-v$version"
+      - run: node scripts/check-workflow-skills.mjs && npm ci --prefix mcp && npm run build --prefix mcp && npm test --prefix mcp
+      - name: Publish immutable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" mcp/dist/workflowx-mcp.cjs mcp/dist/workflowx-mcp.cjs.gz mcp/dist/workflowx-release.json --verify-tag --generate-notes
+      - name: Notify JanusX of the published version
+        env:
+          GH_TOKEN: ${{ secrets.JANUSX_SYNC_TOKEN }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh api repos/TreeX-xx/JanusX/dispatches -f event_type=workflowx-release -f "client_payload[tag]=$GITHUB_REF_NAME"
+          fi

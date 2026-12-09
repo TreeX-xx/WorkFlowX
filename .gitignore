@@ -13,6 +13,7 @@ PLATFORM-MAP.md
 !docs/assets/**
 
 node_modules/
+/mcp/dist/
 
 # JanusX
 .janusX/
