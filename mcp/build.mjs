@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { gzipSync } from 'node:zlib'
+import { gzipSync } from 'fflate'
 
 const directory = dirname(fileURLToPath(import.meta.url))
 const root = resolve(directory, '..')
@@ -29,7 +29,8 @@ const compiled = await build({ absWorkingDir: directory, entryPoints: ['server.m
     },
   }] })
 const artifact = compiled.outputFiles[0].contents
-const archive = gzipSync(artifact, { level: 9 })
+// Pin the compressor as well as the bundler. System zlib embeds the build OS in the gzip header.
+const archive = gzipSync(artifact, { level: 9, mtime: 0 })
 const sha256 = createHash('sha256').update(archive).digest('hex')
 await mkdir(output, { recursive: true })
 await writeFile(join(output, 'workflowx-mcp.cjs'), artifact)
