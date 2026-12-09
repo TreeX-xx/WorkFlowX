@@ -22,7 +22,7 @@ const documents = Object.create(null)
 for (const path of files) documents[path.replace(/^\.codex\//, '')] = (await read(path)).replace(/\r\n/g, '\n')
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const compiled = await build({ absWorkingDir: directory, entryPoints: ['server.mjs'], platform: 'node', target: 'node22', format: 'cjs',
-  bundle: true, minify: true, legalComments: 'eof', write: false, plugins: [{
+  bundle: true, minify: true, legalComments: 'eof', banner: { js: '/*\n' + (await read('LICENSE')).trim() + '\n*/' }, write: false, plugins: [{
     name: 'workflowx-rules', setup(build) {
       build.onResolve({ filter: /^workflowx:bundle$/ }, () => ({ path: 'rules', namespace: 'workflowx' }))
       build.onLoad({ filter: /.*/, namespace: 'workflowx' }, () => ({ loader: 'json', contents: JSON.stringify({ version, documents }) }))

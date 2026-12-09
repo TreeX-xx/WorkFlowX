@@ -27,6 +27,8 @@ Use scripts/sync-harness-rules.mjs with an explicit repository list. WorkflowX, 
 
 [README demonstration refresh](requirements/readme-demo.md) is required before final release after integration stabilizes.
 
+Tool-only clients use the `list` argument to discover the same portable resource names as clients supporting MCP resources. The connection instructions preserve existing project rules and host permissions and require an explicit capability check for delegated work.
+
 Public plugin metadata and installation guidance use https://github.com/TreeX-xx/WorkFlowX . The account migration preserves Git history, plugin names, standard identity and original license attribution. Source configuration alone does not prove the new repository has been uploaded or the plugin installed.
 
 The standalone stdio MCP embeds the tracked skills and the pinned standard at build time. Clients receive the default engineering route during initialization and can read its rules and templates through `workflowx_read` or the resource API. A tag matching the MCP package version publishes the executable, its compressed archive and release metadata containing the source commit and archive SHA-256. The build pins a portable gzip implementation and clears the archive timestamp so macOS and Linux produce the same release bytes. JanusX consumes the compressed artifact under its own plugin version. [Build](../../../mcp/build.mjs) · [Release](../../../.github/workflows/release-mcp.yml)

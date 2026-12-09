@@ -17,6 +17,8 @@ test('a clean checkout can read every packaged rule without installing skills or
     const names = resources.map(resource => resource.name)
     for (const name of ['skills/noteX/templates/decision.md', 'skills/proseX/SKILL.md', 'standards/harness-note/2/note.schema.json']) assert.ok(names.includes(name), name)
     for (const { uri } of resources) assert.ok((await client.readResource({ uri })).contents[0].text.length)
+    const index = await client.callTool({ name: 'workflowx_read', arguments: { resource: 'list' } })
+    assert.deepEqual(index.content[0].text.split('\n'), names.toSorted())
     const { content } = await client.callTool({ name: 'workflowx_read', arguments: {} })
     assert.equal(content.length, 3)
     assert.match(content[1].text, /Self|self-review/)
