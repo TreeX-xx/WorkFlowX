@@ -5,7 +5,7 @@
   "kind": "module",
   "lifecycle": "accepted",
   "created": "2026-10-07",
-  "updated": "2026-12-09T05:51:00Z",
+  "updated": "2026-12-09T06:07:24Z",
   "moduleState": "implemented",
   "parent": "note://d2499d5b-4ceb-4d46-aa3b-18e5c9b86034/6be08bc0-2ac5-4638-8263-cf9883c7cdae"
 }
@@ -27,7 +27,7 @@ Use scripts/sync-harness-rules.mjs with an explicit repository list. WorkflowX, 
 
 [README demonstration refresh](requirements/readme-demo.md) is required before final release after integration stabilizes.
 
-Tool-only clients use the `list` argument to discover the same portable resource names as clients supporting MCP resources. The connection instructions preserve existing project rules and host permissions and require an explicit capability check for delegated work.
+Tool-only clients use the `list` argument to discover the same portable resource names as clients supporting MCP resources. Literal Codex and Claude skill paths from the entry documents also resolve to their packaged originals. The connection instructions preserve existing project rules and host permissions and require an explicit capability check for delegated work.
 
 Public plugin metadata and installation guidance use https://github.com/TreeX-xx/WorkFlowX . The account migration preserves Git history, plugin names, standard identity and original license attribution. Source configuration alone does not prove the new repository has been uploaded or the plugin installed.
 

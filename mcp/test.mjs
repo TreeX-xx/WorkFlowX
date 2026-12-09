@@ -23,6 +23,10 @@ test('a clean checkout can read every packaged rule without installing skills or
     const { content } = await client.callTool({ name: 'workflowx_read', arguments: {} })
     assert.ok(names.includes('AGENTS.md') && names.includes('.codex/agents/coderX.toml') && names.includes('.claude/agents/evaluatorX.md'))
     assert.match(content.map(row => row.text).join('\n'), /self-review/)
+    for (const runtime of ['.codex', '.claude']) {
+      const chapter = await client.callTool({ name: 'workflowx_read', arguments: { resource: runtime + '/skills/engineeringX/SKILL.md' } })
+      assert.match(chapter.content[0].text, /self-review/)
+    }
     assert.match(content.map(row => row.text).join('\n'), /No Note change is needed/)
     for (const route of ['xdel','xflow','xstatus','xarch']) assert.ok((await client.callTool({ name:'workflowx_read', arguments:{resource:route} })).content.length > 1)
     await assert.rejects(client.readResource({ uri: 'workflowx://rules/../../outside' }))

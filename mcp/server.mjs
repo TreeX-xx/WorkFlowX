@@ -12,14 +12,17 @@ const guide = name => 'skills/' + name + '/SKILL.md'
 const routes = new Set(['xdo', 'xdel', 'xflow', 'xarch', 'xstatus'])
 const instructions = 'WorkflowX is enabled for this session. Within the assigned role and workspace, clear engineering work defaults to xdo. Before implementation use workflowx_read with the selected mode for engineering standards, verification and Note maintenance. The current user’s explicit mode, opt-out or analysis-only scope takes precedence. Honor project requirements, host permissions and Task ownership. Apply the workflow once when already present. Delegate or review only through actual host capabilities. Read shipped skills, role contracts, templates and the pinned standard using workflowx_read; resource list is the catalog. Use workflowx_note_list, workflowx_note_context and workflowx_note_read to inspect original project Notes. When the task changes recorded facts or introduces a lasting decision, maintain the owning Note through workflowx_note_write using the source hash. Initialize a new Note repository only when needed and authorized, using workflowx_note_init preview and apply. Use the same session for the read and write. Mechanical changes need no new Note or Task.'
 
+const packagedPath = path => path.replace(/^\.(?:codex|claude)\/skills\//, 'skills/')
+const mime = name => name.endsWith('.json') ? 'application/json' : name.endsWith('.toml') ? 'text/plain' : 'text/markdown'
 function source(key) {
+  key = packagedPath(key)
   if (!Object.hasOwn(documents, key)) throw new McpError(ErrorCode.InvalidParams, 'Unknown WorkflowX resource: ' + key)
   const body = documents[key].replace(/\]\(([^\s()]+)\)/g, (match, link) => {
     const [target, anchor] = link.split('#')
-    const dest = posix.normalize(posix.join(posix.dirname(key), target))
+    const dest = packagedPath(posix.normalize(posix.join(posix.dirname(key), target)))
     return target && Object.hasOwn(documents, dest) ? '](' + prefix + dest + (anchor ? '#' + anchor : '') + ')' : match
   })
-  return { uri: prefix + key, mimeType: key.endsWith('.json') ? 'application/json' : 'text/markdown', text: body }
+  return { uri: prefix + key, mimeType: mime(key), text: body }
 }
 function lookup(key) {
   if (key.startsWith(prefix)) key = key.slice(prefix.length).split('#')[0]
@@ -35,7 +38,7 @@ function lookup(key) {
 }
 const server = new Server({ name: 'workflowx', version }, { capabilities: { tools: {}, resources: {} }, instructions })
 const notes = createNoteTools(server)
-server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: Object.keys(documents).map(name => ({ name, uri: prefix + name, mimeType: name.endsWith('.json') ? 'application/json' : 'text/markdown' })) }))
+server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: Object.keys(documents).map(name => ({ name, uri: prefix + name, mimeType: mime(name) })) }))
 server.setRequestHandler(ReadResourceRequestSchema, async ({ params }) => {
   if (!params.uri.startsWith(prefix)) throw new McpError(ErrorCode.InvalidParams, 'Unknown WorkflowX URI')
   return { contents: [source(params.uri.slice(prefix.length).split('#')[0])] }
